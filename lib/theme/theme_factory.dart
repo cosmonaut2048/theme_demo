@@ -1,28 +1,15 @@
 ﻿import 'package:flutter/material.dart';
 
-class AppTheme {
-  static const Color _seedColor = Color(0xFF42A5F5);
-
-  static final ThemeData light = _buildTheme(
-    Brightness.light,
-  );
-
-  static final ThemeData dark = _buildTheme(
-    Brightness.dark,
-  );
-
-  static ThemeData _buildTheme(Brightness brightness) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: _seedColor,
-      brightness: brightness,
-    );
-
+class ThemeFactory {
+  static ThemeData build(ColorScheme colorScheme) {
     return ThemeData(
       useMaterial3: true,
-      brightness: brightness,
       colorScheme: colorScheme,
+      brightness: colorScheme.brightness,
 
-      // Глобальные стили текста.
+      scaffoldBackgroundColor: colorScheme.surface,
+
+      // Глобальная типографика.
       textTheme: const TextTheme(
         headlineMedium: TextStyle(
           fontSize: 26,
@@ -37,7 +24,7 @@ class AppTheme {
         ),
       ),
 
-      // Глобальный стиль панели приложения.
+      // Панель приложения.
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.surface,
         foregroundColor: colorScheme.onSurface,
@@ -45,7 +32,7 @@ class AppTheme {
         elevation: 0,
       ),
 
-      // Глобальный стиль карточек.
+      // Карточки.
       cardTheme: CardThemeData(
         color: colorScheme.surfaceContainerHighest,
         elevation: 0,
@@ -55,7 +42,7 @@ class AppTheme {
         ),
       ),
 
-      // Глобальный стиль основных кнопок.
+      // Основные кнопки.
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,
@@ -67,7 +54,7 @@ class AppTheme {
         ),
       ),
 
-      // Глобальный стиль контурных кнопок.
+      // Контурные кнопки.
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: colorScheme.primary,
@@ -75,6 +62,16 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(4),
           ),
+          side: BorderSide(
+            color: colorScheme.outline,
+          ),
+        ),
+      ),
+
+      // Поля ввода и выпадающие списки.
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(4),
         ),
       ),
     );

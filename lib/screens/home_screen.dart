@@ -1,27 +1,45 @@
 ﻿import 'package:flutter/material.dart';
 
+import '../theme/theme_definition.dart';
+
 class HomeScreen extends StatelessWidget {
-  final bool isDarkMode;
-  final VoidCallback onToggleTheme;
+  final List<ThemeDefinition> themes;
+  final String selectedThemeId;
+  final ThemeMode themeMode;
+
+  final ValueChanged<String> onThemeChanged;
+  final ValueChanged<ThemeMode> onThemeModeChanged;
 
   const HomeScreen({
     super.key,
-    required this.isDarkMode,
-    required this.onToggleTheme,
+    required this.themes,
+    required this.selectedThemeId,
+    required this.themeMode,
+    required this.onThemeChanged,
+    required this.onThemeModeChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
+    final isDarkMode =
+        theme.brightness == Brightness.dark;
+
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: theme.colorScheme.primaryContainer,
         title: const Text('Theme Demo'),
-        backgroundColor: theme.primaryColorDark,
         actions: [
           IconButton(
-            tooltip: 'Переключить тему',
-            onPressed: onToggleTheme,
+            tooltip: 'Переключить режим',
+            onPressed: () {
+              onThemeModeChanged(
+                isDarkMode
+                    ? ThemeMode.light
+                    : ThemeMode.dark,
+              );
+            },
             icon: Icon(
               isDarkMode
                   ? Icons.light_mode
@@ -35,7 +53,36 @@ class HomeScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            // Использование глобального TextTheme.
+            // Выбор цветовой темы.
+            DropdownMenu<String>(
+              initialSelection: selectedThemeId,
+              label: const Text('Цветовая тема'),
+
+              expandedInsets: EdgeInsets.zero,
+
+              requestFocusOnTap: false,
+              enableFilter: false,
+              enableSearch: false,
+
+              dropdownMenuEntries: themes.map((item) {
+                return DropdownMenuEntry<String>(
+                  value: item.id,
+                  label: item.name,
+                );
+              }).toList(),
+
+              onSelected: (value) {
+                if (value != null) {
+                  onThemeChanged(value);
+                }
+              },
+            ),
+
+            const SizedBox(height: 24),
+            const Divider(),
+            const SizedBox(height: 16),
+
+            // Глобальный текстовый стиль.
             Text(
               'Демонстрация стилей',
               style: theme.textTheme.headlineMedium,
@@ -50,7 +97,7 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            // Карточка наследует глобальный CardTheme.
+            // Глобальный стиль карточки.
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -73,7 +120,7 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            // Кнопка наследует ElevatedButtonTheme.
+            // Глобальный стиль основной кнопки.
             ElevatedButton(
               onPressed: () {
                 ScaffoldMessenger.of(context)
@@ -88,7 +135,7 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 12),
 
-            // Кнопка наследует OutlinedButtonTheme.
+            // Глобальный стиль контурной кнопки.
             OutlinedButton(
               onPressed: () {
                 ScaffoldMessenger.of(context)
@@ -102,37 +149,16 @@ class HomeScreen extends StatelessWidget {
             ),
 
             const SizedBox(height: 24),
+            const Divider(),
+            const SizedBox(height: 16),
 
-            // Локальное переопределение глобального стиля.
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Локальный стиль',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: isDarkMode
-                            ? Colors.pink.shade400
-                            : Colors.pink.shade900,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Графический дизайн это моя страсть',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: isDarkMode
-                            ? Colors.pink.shade400
-                            : Colors.pink.shade900,
-                      ),
-                    ),
-                  ],
-                ),
+            // Локальное переопределение стиля.
+            Text(
+              'Локальный стиль',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: Colors.pink,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ],
