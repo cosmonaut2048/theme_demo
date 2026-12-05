@@ -28,7 +28,6 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: theme.colorScheme.primaryContainer,
         title: const Text('Theme Demo'),
         actions: [
           IconButton(

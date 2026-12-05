@@ -26,7 +26,7 @@ class ThemeFactory {
 
       // Панель приложения.
       appBarTheme: AppBarTheme(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: colorScheme.primaryContainer,
         foregroundColor: colorScheme.onSurface,
         centerTitle: true,
         elevation: 0,
